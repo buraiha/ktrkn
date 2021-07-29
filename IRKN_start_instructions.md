@@ -14,6 +14,10 @@ ssh://gitrepos@git.yorozu-sy.net/home/gitrepos/products/ktrkn
 ktrkn.yorozu-sys.net
 ```
 
+#スーバーユーザアカウント
+ID: kiterukana
+PW: kq@fjwwgjkifi@$
+
 # let's encrypt証明書を取得
 ```bash
 sudo certbot certonly --standalone -d ktrkn.yorozu-sys.net -m tf@yorozu-sys.net --agree-tos -n
@@ -47,5 +51,21 @@ uwsgi --http :8010 --module config.wsgi --chdir . > /dev/null &
 # OGIMSを真似して、systemdの設定行っとけ。
 django config の　ALLOWED_HOSTS = ["*"]
 しておかないと他サーバからアクセスできないよ。
+
+#スーパーユーザー作成
+ID: 
 ```
 
+# 20210730デモ用機能
+- 端末登録機能
+- 行くよ、登録
+    - 今日、行くかも
+    - 明日、行くかも
+    - 明後日、行くかも
+- 来てるかな、一覧
+    - 今、いるよ
+    - 今日、来るかも?
+    - 明日、行くかも
+    - 明後日、行くかも。
+- チェックイン機能
+    - QRコードにて。
