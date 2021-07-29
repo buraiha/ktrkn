@@ -1,0 +1,3 @@
+function getAPI(url, targetTag){
+
+}

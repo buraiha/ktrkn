@@ -9,6 +9,7 @@ class Facility(models.Model):
 
 #端末データ = ユーザ扱い
 class Terminal(models.Model):
+    terminal_id = models.CharField(verbose_name = "端末ID", unique = True, max_length = 36)
     terminal_user_name = models.CharField(verbose_name = "ユーザ名", max_length = 100)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

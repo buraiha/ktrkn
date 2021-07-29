@@ -15,7 +15,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.conf.urls import include #includeのインポート
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('ktrkn/', include('ktrkn.urls')),
+    path('ktrknadmin/', include('ktrknadmin.urls')),
 ]
