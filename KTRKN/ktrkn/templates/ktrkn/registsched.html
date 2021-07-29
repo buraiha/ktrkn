@@ -18,7 +18,7 @@
     <hr>
     <form name="schedregist" method="POST" action="{% url 'ktrkn:registSchedule_post' %}">
       {% csrf_token %}
-      お名前:  ----- 様
+      お名前:  {{user_name}} 様
       <hr>
       いつくるかもしれませんか？<br>
       <select id="scheduledday" name="scheduledday">

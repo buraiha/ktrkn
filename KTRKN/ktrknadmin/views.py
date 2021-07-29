@@ -10,6 +10,7 @@ def registTerminal(request, terminal_id):
     params = {
         "terminal_id": terminals.terminal_id,
         "user_name": terminals.terminal_user_name,
+        "current_host": request._current_scheme_host,
     }
 
     return render(request, 'ktrknadmin/registterminal.html', params)
