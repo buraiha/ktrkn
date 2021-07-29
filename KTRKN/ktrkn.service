@@ -1,0 +1,14 @@
+[Unit]
+Description = KTRKN daemon
+
+[Service]
+User = ubuntu
+Group = www-data
+Restart = always
+Type = simple
+
+ExecStart = /home/ubuntu/KTRKN/KTRKN/daemon_uwsgi_start.sh
+ExecStop = /home/ubuntu/KTRKN/KTRKN/daemon_uwsgi_stop.sh
+
+[Install]
+WantedBy = multi-user.target
