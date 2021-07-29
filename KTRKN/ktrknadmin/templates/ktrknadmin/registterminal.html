@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="{% static '/css/bootstrap.min.css' %}">
+  <script src="{% static '/js/jquery-3.6.0.min.js' %}"></script>
+  <script src="{% static '/js/bootstrap.bundle.min.js' %}"></script>
+  <link rel="stylesheet" href="{% static '/css/styles.css' %}">
+  <title>おともだちきてるかな　端末登録</title>
+</head>
+<body>
+  <div class="container-fluid">
+    <h2 class="">おともだちきてるかな　端末登録画面</h2>
+    <hr>
+    お名前:  ----- 様
+    <br><br>
+    <button type="button" class="btn btn-primary btn-sm" onclick="btnRegist(this)" value="">端末登録する</button>
+  </div>
+</body>
+<script>
+  function btnRegist(itm){
+    // クッキーに登録する
+    document.cookie = "auth_id={{terminal_id}}";
+    alert("登録しました")
+  }
+</script>
+</html>
