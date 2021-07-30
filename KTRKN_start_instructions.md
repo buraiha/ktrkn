@@ -16,7 +16,12 @@ ktrkn.yorozu-sys.net
 
 #スーバーユーザアカウント
 ID: kiterukana
+mail: tf@yorozu-sys.net
 PW: kq@fjwwgjkifi@$
+
+```
+python manage.py createsuperuser
+```
 
 # let's encrypt証明書を取得
 ```bash

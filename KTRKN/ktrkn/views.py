@@ -4,6 +4,7 @@ from ktrknadmin.models import Terminal
 import datetime as dt
 import locale
 from .models import Schedule
+from .models import Checkin
 
 
 # Create your views here.
@@ -56,6 +57,7 @@ def show(request):
     cnt_asatte = 0
 
     #今、いる人確認
+    cnt_checkin = Checkin.objects.filter(checkin_date=today).count()
     #今日、行こうかな?の人
     cnt_today = Schedule.objects.filter(scheduled_date=today).count()
     #明日来る人確認
@@ -77,3 +79,18 @@ def show(request):
     }
 
     return render(request, 'ktrkn/show.html', params)
+
+def checkin(request, fac_id):
+    auth_id = request.COOKIES.get('auth_id')
+
+    locale.setlocale(locale.LC_TIME, 'ja_JP.UTF-8')
+    today = dt.date.today()
+
+    #Checkinに追加する。
+    ci = Checkin()
+    ci.checkin_date = today
+    ci.terminal_id = auth_id
+    ci.save()
+
+
+    return render(request, 'ktrkn/checkined.html')

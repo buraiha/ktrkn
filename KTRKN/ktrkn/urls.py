@@ -11,5 +11,7 @@ urlpatterns = [
     #きてるかな確認
     path("show/", views.show, name="show"),
 
+    #チェックイン
+    path("checkin/<int:fac_id>", views.checkin, name="checkin"),
 
 ]
