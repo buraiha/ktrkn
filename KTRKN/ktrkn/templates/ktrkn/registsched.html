@@ -14,17 +14,18 @@
   <div class="container-fluid">
     <h2 class="">おともだちきてるかな　予定登録画面</h2>
     <hr>
-    施設名: 福祉センター(仮)<br>
+    <h3>施設名: 福祉センター(仮)</h3>
     <hr>
     <form name="schedregist" method="POST" action="{% url 'ktrkn:registSchedule_post' %}">
       {% csrf_token %}
+      <input type="hidden" id="terminal_id" name="terminal_id" value="{{terminal_id}}">
       お名前:  {{user_name}} 様
       <hr>
       いつくるかもしれませんか？<br>
       <select id="scheduledday" name="scheduledday">
-        <option value="" >今日 7/30 </option>
-        <option value="" >明日 7/31 </option>
-        <option value="" >明後日 8/1 </option>
+        <option value="{{today}}" >今日 {{today}}</option>
+        <option value="{{tomorrow}}" >明日 {{tomorrow}} </option>
+        <option value="{{asatte}}" >明後日 {{asatte}} </option>
       </select>
       <br>
       <br>
@@ -35,7 +36,7 @@
 <script>
   function btnReservation(itm){
     // itm.valueで区画予約枠idを取れるので、それだけで予約が可能。
-    alert("押された");
+    document.schedregist.submit();
   }
 </script>
 </html>
