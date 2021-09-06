@@ -10,13 +10,11 @@ from django.shortcuts import redirect
 
 # Create your views here.
 #端末Cookie登録
-def registTerminal(request, auth_id, terminal_id):
+def registTerminal(request, terminal_id):
     #管理者認証 始まり
     authresult = authUser(terminal_id)
     if authresult[0] == 0:
         return HttpResponse("あなたは登録ユーザではありません") # 未登録ユーザは弾く
-    elif authresult[0] == 1:
-        return HttpResponse("あなたは登録ユーザではありません") # 管理者以外も弾く
     #管理者認証 終わり
 
     terminals = Terminal.objects.filter(terminal_id=terminal_id).first()

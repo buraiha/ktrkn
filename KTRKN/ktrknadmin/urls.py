@@ -16,6 +16,6 @@ urlpatterns = [
     path("userupdate/<str:auth_id>/<str:terminal_id>", views.userUpdate, name='userupdate'), 
 
     # 端末登録
-    path("registterminal/<str:auth_id>/<str:terminal_id>", views.registTerminal, name='registterminal'), 
+    path("registterminal/<str:terminal_id>", views.registTerminal, name='registterminal'), 
 
 ]

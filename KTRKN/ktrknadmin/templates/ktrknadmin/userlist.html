@@ -40,7 +40,7 @@
             <a href="{% url 'ktrknadmin:userupdate' auth_terminal.terminal_id itm.terminal_id %}">修正<br>する</a>
         </td>
         <td align="center">
-            <a href="">端末<br>登録画面</a>
+            <a href="{% url 'ktrknadmin:registterminal' itm.terminal_id %}?openExternalBrowser=1">端末<br>登録画面</a>
         </td>
       </tr>
     {% endfor %}
