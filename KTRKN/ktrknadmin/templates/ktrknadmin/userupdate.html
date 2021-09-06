@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="{% static '/css/bootstrap.min.css' %}">
+  <script src="{% static '/js/jquery-3.6.0.min.js' %}"></script>
+  <script src="{% static '/js/bootstrap.bundle.min.js' %}"></script>
+  <link rel="stylesheet" href="{% static '/css/styles.css' %}">
+  <title>おともだちきてるかな? 管理者用 ユーザ編集画面</title>
+</head>
+<body>
+  <div class="container-fluid">
+    <h2 class="">おともだちきてるかな？<br>ユーザ編集画面</h4>
+    <hr>
+    <a href="{% url 'ktrknadmin:userlist' auth_terminal.terminal_id %}">ユーザリストに戻る</a>
+    <hr>
+    <h4>管理者: {{ auth_terminal.terminal_user_name }} 様</h4>
+    <hr>
+    <form name="userupdate" method="POST" action="{% url 'ktrknadmin:userupdate' auth_terminal.terminal_id terminal.terminal_id %}">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="terminal_user_name">名前</label>
+            <input type="text" id="terminal_user_name" name="terminal_user_name" value="{{terminal.terminal_user_name}}">
+        </div>
+        <div class="form-group">
+            <div class="form-inline">
+                <label for="adminFlg">管理者?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+
+                <input type="radio" name="admin" value="False" {% if terminal.admin_flg == False %} checked {% endif %}>一般ユーザ
+                <input type="radio" name="admin" value="True" {% if terminal.admin_flg == True %} checked {% endif %}>管理者
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="submit" id="submit" name="submit">
+
+        </div>
+
+    </form>
+</div>
+
+</body>
+<script>
+  function userMod(itm){
+    alert("userMod押された");
+
+  }
+  function termRegist(itm){
+    alert("termRegist押された");
+  }
+</script>
+</html>

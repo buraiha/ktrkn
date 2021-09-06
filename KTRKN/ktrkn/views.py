@@ -5,9 +5,26 @@ import datetime as dt
 import locale
 from .models import Schedule
 from .models import Checkin
+from ktrknadmin.common import authUser
 
 
 # Create your views here.
+
+#メインメニュー
+def mainMenu(request):
+    #端末チェック
+    auth_id = request.COOKIES.get('auth_id')
+    print(auth_id)
+    result = authUser(auth_id)
+    if result[0] != 0:
+        return HttpResponse("あなたは登録ユーザではありません。")
+    #端末チェック終わり
+
+    params = {
+        'username': result[1].first().terminal_user_name,
+    }
+    return render(request, 'ktrkn/mainmenu.html', params)
+
 # スケジュール登録 画面表示
 def registSchedule(request, fac_id):
     auth_id = request.COOKIES.get('auth_id')
@@ -24,9 +41,9 @@ def registSchedule(request, fac_id):
         "terminal_id": terminals.terminal_id,
         "user_name": terminals.terminal_user_name,
         "current_host": request._current_scheme_host,
-        "today": today.strftime("%Y-%#m-%#d"),
-        "tomorrow": tomorrow.strftime("%Y-%#m-%#d"),
-        "asatte": asatte.strftime("%Y-%#m-%#d"),
+        "today": today,
+        "tomorrow": tomorrow,
+        "asatte": asatte,
 
     }
 
@@ -68,13 +85,13 @@ def show(request):
 
 
     params = {
-        "now": cnt_checkin,
-        "today": cnt_today,
-        "tomorrow": cnt_tomorrow,
-        "asatte":cnt_asatte,
-        "today_print": today.strftime("%#m/%#d"),
-        "tomorrow_print": tomorrow.strftime("%#m/%#d"),
-        "asatte_print": asatte.strftime("%#m/%#d"),
+        "now_cnt": cnt_checkin,
+        "today_cnt": cnt_today,
+        "tomorrow_cnt": cnt_tomorrow,
+        "asatte_cnt":cnt_asatte,
+        "today": today,
+        "tomorrow": tomorrow,
+        "asatte": asatte,
         
     }
 

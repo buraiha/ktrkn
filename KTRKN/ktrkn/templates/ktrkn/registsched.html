@@ -21,11 +21,11 @@
       <input type="hidden" id="terminal_id" name="terminal_id" value="{{terminal_id}}">
       お名前:  {{user_name}} 様
       <hr>
-      いつくるかもしれませんか？<br>
+      いつ行きますか？<br>
       <select id="scheduledday" name="scheduledday">
-        <option value="{{today}}" >今日 {{today}}</option>
-        <option value="{{tomorrow}}" >明日 {{tomorrow}} </option>
-        <option value="{{asatte}}" >明後日 {{asatte}} </option>
+        <option value="{{today}}" >今日 {{today|date:"Y-m-j"}} {{today|date:"l"}}</option>
+        <option value="{{tomorrow}}" >明日 {{tomorrow|date:"Y-m-j"}}  {{tomorrow|date:"l"}}</option>
+        <option value="{{asatte}}" >明後日 {{asatte|date:"Y-m-j"}}  {{asatte|date:"l"}}</option>
       </select>
       <br>
       <br>

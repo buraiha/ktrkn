@@ -17,16 +17,16 @@
     <h3>施設名: 福祉センター(仮)</h2>
     <hr>
     <h5>今、いる人</h5>
-      {{now}} 人
+      {{now_cnt}} 人
     <hr>
-    <h5>今日({{today_print}})、来るかも</h5>
-      {{today}} 人
+    <h5>今日({{today|date:"n-j"}} {{today|date:"l"}})、来るかも</h5>
+      {{today_cnt}} 人
     <hr>
-    <h5>明日({{tomorrow_print}})、来るかも</h5>
-        {{tomorrow}} 人
+    <h5>明日({{tomorrow|date:"n-j"}}  {{tomorrow|date:"l"}})、来るかも</h5>
+      {{tomorrow_cnt}} 人
     <hr>
-    <h5>明後日({{asatte_print}})、来るかも</h5>
-    {{asatte}} 人
+    <h5>明後日({{asatte|date:"n-j"}}  {{asatte|date:"l"}})、来るかも</h5>
+      {{asatte_cnt}} 人
     <hr>
   </div>
 </body>

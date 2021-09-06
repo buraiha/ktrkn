@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="{% static '/css/bootstrap.min.css' %}">
+  <script src="{% static '/js/jquery-3.6.0.min.js' %}"></script>
+  <script src="{% static '/js/bootstrap.bundle.min.js' %}"></script>
+  <link rel="stylesheet" href="{% static '/css/styles.css' %}">
+  <title>おともだちきてるかな? 管理者用メニュー</title>
+</head>
+<body>
+  <div class="container-fluid">
+    <h2 class="">おともだちきてるかな？<br>メインメニュー</h4>
+    <hr>
+    <h4>管理者: {{ auth_terminal.terminal_user_name }} 様</h4>
+    <table border=2>
+      <tr>
+        <td>
+          <h5><a href="{% url 'ktrknadmin:userlist' auth_terminal.terminal_id %}">ユーザリスト</a></h5>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</body>
+<script>
+  function btnReservation(itm){
+    // itm.valueで区画予約枠idを取れるので、それだけで予約が可能。
+    alert("押された");
+  }
+</script>
+</html>

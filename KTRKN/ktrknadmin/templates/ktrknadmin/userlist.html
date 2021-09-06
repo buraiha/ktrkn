@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="{% static '/css/bootstrap.min.css' %}">
+  <script src="{% static '/js/jquery-3.6.0.min.js' %}"></script>
+  <script src="{% static '/js/bootstrap.bundle.min.js' %}"></script>
+  <link rel="stylesheet" href="{% static '/css/styles.css' %}">
+  <title>おともだちきてるかな? 管理者用 ユーザリスト</title>
+</head>
+<body>
+  <div class="container-fluid">
+    <h2 class="">おともだちきてるかな？<br>管理者用ユーザリスト</h4>
+    <hr>
+    <a href="{% url 'ktrknadmin:adminmenu' auth_terminal.terminal_id %}">管理者メニューに戻る</a>
+    <hr>
+    <h4>管理者: {{ auth_terminal.terminal_user_name }} 様</h4>
+    <table border=2>
+    <thead align="center" bgcolor="lightblue">
+        <th>名前</th>
+        <th>端末ID</th>
+        <th>内容修正</th>
+        <th>端末登録画面</th>
+    </thead>
+    {% for itm in userList %}
+      <tr>
+        <td align="center">
+            {% if itm.admin_flg == True %}
+            <h5>{{itm.terminal_user_name}}<br>【管理者】</h5>
+            {% else %}
+            <h5>{{itm.terminal_user_name}}</h5>
+            {% endif %}
+        </td>
+        <td align="center">
+            <h5>{{itm.terminal_id}}</h5>
+        </td>
+        <td align="center">
+            <a href="{% url 'ktrknadmin:userupdate' auth_terminal.terminal_id itm.terminal_id %}">修正<br>する</a>
+        </td>
+        <td align="center">
+            <a href="">端末<br>登録画面</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </table>
+  </div>
+
+</body>
+</script>
+</html>
