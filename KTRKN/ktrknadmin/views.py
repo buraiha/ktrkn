@@ -18,9 +18,9 @@ def registTerminal(request, terminal_id):
     #管理者認証 終わり
 
     terminals = Terminal.objects.filter(terminal_id=terminal_id).first()
-
     params = {
         "auth_terminal": terminals.terminal_id,
+        "regist_id": terminal_id,
         "user_name": terminals.terminal_user_name,
         "current_host": request._current_scheme_host,
     }

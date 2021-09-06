@@ -14,6 +14,8 @@
   <div class="container-fluid">
     <h2 class="">おともだちきてるかな　予定登録画面</h2>
     <hr>
+    <a href="{% url 'ktrkn:mainmenu' %}">メインメニューに戻る</a>
+    <hr>
     <h3>施設名: 福祉センター(仮)</h3>
     <hr>
     <form name="schedregist" method="POST" action="{% url 'ktrkn:registSchedule_post' %}">
@@ -23,9 +25,9 @@
       <hr>
       いつ行きますか？<br>
       <select id="scheduledday" name="scheduledday">
-        <option value="{{today}}" >今日 {{today|date:"Y-m-j"}} {{today|date:"l"}}</option>
-        <option value="{{tomorrow}}" >明日 {{tomorrow|date:"Y-m-j"}}  {{tomorrow|date:"l"}}</option>
-        <option value="{{asatte}}" >明後日 {{asatte|date:"Y-m-j"}}  {{asatte|date:"l"}}</option>
+        <option value="{{today|date:'Y-m-j'}}">今日 {{today|date:"Y-m-j"}} {{today|date:"l"}}</option>
+        <option value="{{tomorrow|date:'Y-m-j'}}">明日 {{tomorrow|date:"Y-m-j"}}  {{tomorrow|date:"l"}}</option>
+        <option value="{{asatte|date:'Y-m-j'}}">明後日 {{asatte|date:"Y-m-j"}}  {{asatte|date:"l"}}</option>
       </select>
       <br>
       <br>

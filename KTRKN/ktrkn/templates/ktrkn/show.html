@@ -12,20 +12,22 @@
 </head>
 <body>
   <div class="container-fluid">
-    <h2 class="">おともだちきてるかな？　確認</h4>
+    <h2 class="">おともだちきてるかな？　確認画面</h4>
+    <hr>
+    <a href="{% url 'ktrkn:mainmenu' %}">メインメニューに戻る</a>
     <hr>
     <h3>施設名: 福祉センター(仮)</h2>
     <hr>
     <h5>今、いる人</h5>
       {{now_cnt}} 人
     <hr>
-    <h5>今日({{today|date:"n-j"}} {{today|date:"l"}})、来るかも</h5>
+    <h5>今日 ({{today|date:"n月j日"}} {{today|date:"l"}})、来るかも</h5>
       {{today_cnt}} 人
     <hr>
-    <h5>明日({{tomorrow|date:"n-j"}}  {{tomorrow|date:"l"}})、来るかも</h5>
+    <h5>明日 ({{tomorrow|date:"n月j日"}}  {{tomorrow|date:"l"}})、来るかも</h5>
       {{tomorrow_cnt}} 人
     <hr>
-    <h5>明後日({{asatte|date:"n-j"}}  {{asatte|date:"l"}})、来るかも</h5>
+    <h5>明後日 ({{asatte|date:"n月j日"}}  {{asatte|date:"l"}})、来るかも</h5>
       {{asatte_cnt}} 人
     <hr>
   </div>

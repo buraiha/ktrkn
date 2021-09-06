@@ -12,22 +12,31 @@ from ktrknadmin.common import authUser
 
 #メインメニュー
 def mainMenu(request):
-    #端末チェック
-    auth_id = request.COOKIES.get('auth_id')
-    print(auth_id)
-    result = authUser(auth_id)
-    if result[0] != 0:
-        return HttpResponse("あなたは登録ユーザではありません。")
-    #端末チェック終わり
+    #管理者認証 始まり
+    authresult = authUser(request.COOKIES.get('auth_id'))
+    if authresult[0] == 0:
+        return HttpResponse("あなたは登録ユーザではありません") # 未登録ユーザは弾く
+    #管理者認証 終わり
+
+    #cookieの期限を伸ばす。
+
 
     params = {
-        'username': result[1].first().terminal_user_name,
+        'authresult': authresult[1],
     }
-    return render(request, 'ktrkn/mainmenu.html', params)
+    response = render(request, 'ktrkn/mainmenu.html', params)
+    max_age = 60 * 60 * 24 * 365
+    response.set_cookie('auth_id', request.COOKIES.get('auth_id'), max_age = max_age)
+    return response
+
 
 # スケジュール登録 画面表示
 def registSchedule(request, fac_id):
-    auth_id = request.COOKIES.get('auth_id')
+    #管理者認証 始まり
+    authresult = authUser(request.COOKIES.get('auth_id'))
+    if authresult[0] == 0:
+        return HttpResponse("あなたは登録ユーザではありません") # 未登録ユーザは弾く
+    #管理者認証 終わり
 
     #今日明日明後日の日付を取得する。
     locale.setlocale(locale.LC_TIME, 'ja_JP.UTF-8')
@@ -35,16 +44,14 @@ def registSchedule(request, fac_id):
     tomorrow = today + dt.timedelta(days=1)
     asatte = today + dt.timedelta(days=2)
 
-    #端末IDを検索して情報を取得する。
-    terminals = Terminal.objects.filter(terminal_id=auth_id).first()
+    #認証時に取得した端末情報を画面に渡す。
     params = {
-        "terminal_id": terminals.terminal_id,
-        "user_name": terminals.terminal_user_name,
+        "terminal_id": authresult[1].terminal_id,
+        "user_name": authresult[1].terminal_user_name,
         "current_host": request._current_scheme_host,
         "today": today,
         "tomorrow": tomorrow,
         "asatte": asatte,
-
     }
 
     return render(request, 'ktrkn/registsched.html', params)
@@ -61,7 +68,7 @@ def registSchedulePOST(request):
 
     return render(request, 'ktrkn/registered.html')
 
-# スケジュール　かくにん処理
+# スケジュール　確認処理
 def show(request):
     locale.setlocale(locale.LC_TIME, 'ja_JP.UTF-8')
     today = dt.date.today()
@@ -98,16 +105,18 @@ def show(request):
     return render(request, 'ktrkn/show.html', params)
 
 def checkin(request, fac_id):
-    auth_id = request.COOKIES.get('auth_id')
+    #管理者認証 始まり
+    authresult = authUser(request.COOKIES.get('auth_id'))
+    if authresult[0] == 0:
+        return HttpResponse("あなたは登録ユーザではありません") # 未登録ユーザは弾く
+    #管理者認証 終わり
 
     locale.setlocale(locale.LC_TIME, 'ja_JP.UTF-8')
     today = dt.date.today()
-
     #Checkinに追加する。
     ci = Checkin()
     ci.checkin_date = today
-    ci.terminal_id = auth_id
+    ci.terminal_id = authresult[1].terminal_id
     ci.save()
-
 
     return render(request, 'ktrkn/checkined.html')
