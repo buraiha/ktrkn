@@ -59,7 +59,6 @@ def registSchedule(request, fac_id):
 # スケジュール登録処理
 def registSchedulePOST(request):
     terminal_id = request.POST.get('terminal_id')
-    print(request.POST)
     #登録する。
     sc = Schedule()
     sc.scheduled_date = request.POST.get('schedule')
