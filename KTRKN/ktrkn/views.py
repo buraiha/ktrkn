@@ -1,11 +1,11 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from ktrknadmin.models import Terminal
 import datetime as dt
 import locale
 from .models import Schedule
 from .models import Checkin
 from ktrknadmin.common import authUser
+from ktrknadmin.models import Facility
 
 
 # Create your views here.
@@ -59,10 +59,10 @@ def registSchedule(request, fac_id):
 # スケジュール登録処理
 def registSchedulePOST(request):
     terminal_id = request.POST.get('terminal_id')
-
+    print(request.POST)
     #登録する。
     sc = Schedule()
-    sc.scheduled_date = request.POST.get('scheduledday')
+    sc.scheduled_date = request.POST.get('schedule')
     sc.terminal_id = terminal_id
     sc.save()
 
@@ -114,9 +114,15 @@ def checkin(request, fac_id):
     locale.setlocale(locale.LC_TIME, 'ja_JP.UTF-8')
     today = dt.date.today()
     #Checkinに追加する。
+    fac = Facility.objects.get(id=fac_id)
     ci = Checkin()
     ci.checkin_date = today
+    ci.facility = fac
     ci.terminal_id = authresult[1].terminal_id
     ci.save()
+    
+    params = {
+        "facility": fac,
+    }
 
-    return render(request, 'ktrkn/checkined.html')
+    return render(request, 'ktrkn/checkined.html', params)
