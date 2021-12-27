@@ -1,7 +1,336 @@
-.attention { 
-    color: red;
+@charset "utf-8";
+
+html,body,div,span,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,abbr,address,cite,code,del,dfn,em,img,ins,kbd,q,samp,small,strong,sub,sup,var,b,i,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,figcaption,figure,footer,header,hgroup,menu,nav,section,summary,time,mark,audio,video,input,select,textarea{
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  vertical-align: bottom;
 }
 
-.information { 
-    color: blue;
+html {
+  font-size: 62.5%;
+  background-color: #FFFBEF;
+}
+
+body {
+  min-width: 320px;
+  background-color: #FFF;
+  font-family: 'Noto Sans JP', Meiryo, sans-serif;
+  font-size: 1.6rem;
+  line-height:1.5;
+}
+
+/***** ヘッダーロゴ *****/
+#header_logo {
+  background-color: #FFFBEF;
+  height: 40px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#header_logo img {
+  height: auto;
+  max-width: 300px;
+}
+
+
+/***** ページヘッダー *****/
+#page_header {
+  background: url("../img/header_branch.png") #FFDD79 no-repeat;
+  background-position: 10px center;
+  background-size: auto 70%;
+  padding: 15px 10px;
+}
+#page_header h1 {
+  text-align: center;
+  font-size: 2.6rem;
+}
+
+
+/***** メイン *****/
+#main {
+  padding: 20px;
+}
+
+/* 幅840～ */
+@media all and (min-width: 840px){
+  #main {
+    max-width: 840px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+
+/***** フッター *****/
+#footer_img {
+  text-align: center;
+}
+#footer_img img {
+  vertical-align: bottom;
+  width: 100%;
+}
+/* 幅840～ */
+@media all and (min-width: 840px){
+  #footer_img img {
+    max-width: 840px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+#footer_copy {
+  background-color: #FFDD79;
+  min-height: 20px;
+  text-align: center;
+}
+
+
+/***** 各パーツ *****/
+
+/* 下余白 */
+.mbottom {
+  margin-bottom: 30px !important;
+}
+
+/* リンク下線なし */
+.aline_none {
+  text-decoration: none;
+}
+
+/* リンク用ボタン */
+.a_btn {
+  display: block;
+  max-width: 420px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* メインメニューに戻るボタン */
+.btn_back {
+  color: #FFF;
+  background-color: #44B5AE;
+  border-radius: 50px;
+  display: inline-block;
+  position: relative;
+  padding: 10px 20px 10px 45px;
+}
+.btn_back::before {
+  content: '';
+  position: absolute;
+  margin: auto;
+  top: 0;
+  bottom: 0;
+  left: 13px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #FFF;
+}
+.btn_back::after {
+  content: '';
+  position: absolute;
+  margin: auto;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 8px;
+  height: 8px;
+  border-top: 3px solid #44B5AE;
+  border-right: 3px solid #44B5AE;
+  transform: rotate(225deg);
+}
+
+/* 登録ボタン */
+.btn_regist {
+  background-color: #E86C5D;
+  color: #FFF;
+  box-shadow: 0 8px #D4341E;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 3rem;
+  display: block;
+  width: 280px;
+  margin-top: 50px;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 10px 10px;
+}
+.btn_regist:active {
+  position: relative;
+  top: 8px;
+  box-shadow: none;
+}
+
+/* ボタン赤 */
+.btn_red {
+  background-color: #E86C5D;
+  color: #FFF;
+  box-shadow: 0 10px #D4341E;
+  margin-bottom: 40px;
+}
+
+/* ボタン緑 */
+.btn_green {
+  background-color: #44B5AE;
+  color: #FFF;
+  box-shadow: 0 10px #37918B;
+}
+
+/* 角丸四角ボタン共通 */
+.btn_round {
+  border-radius: 30px;
+  max-width: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 30px 10px;
+}
+.btn_round:active {
+  position: relative;
+  top: 10px;
+  box-shadow: none;
+}
+
+.btn_img {
+  width: 20%;
+  text-align: center;
+  margin-right: 10px;
+}
+.btn_img img {
+  height: 60px;
+  width: auto;
+}
+.btn_text {
+  width: 70%;
+}
+.btn_subtext {
+  font-size: 1.6rem;
+}
+.btn_maintext {
+  font-size: 3.6rem;
+}
+
+/* ユーザー名 */
+.user_name {
+  text-align: right;
+}
+.user_name p {
+  padding: 5px 30px;
+  border-bottom: solid 5px #FFDD79;
+  display: inline-block;  
+}
+
+/* 施設名 */
+.facility_name h2 {
+  padding: 5px 30px;
+  border-bottom: solid 5px #FFDD79;
+  display: inline-block;
+}
+
+/* 施設訪問者数テーブル */
+.facility_table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.facility_table th, .facility_table td {
+  border: solid 1px #808080;
+}
+.facility_table tr:first-child th {
+  background-color: #E86C5D;
+  color: #FFF;
+  line-height: 3;
+}
+.facility_table th {
+  position: relative;
+  text-align: center;
+  width: 60%;
+  background-color: #FFDD79;
+  padding: 10px 0;
+}
+.facility_table tr:first-child td {
+  background-color: #FFFBEF;
+}
+.facility_table td {
+  vertical-align: middle;
+  text-align: center;
+  font-size: 2rem;
+  padding: 10px 0;
+}
+
+/* 訪問予定ラジオボタン */
+.schedule {
+  max-width: 400px;
+  margin-right: auto;
+  margin-left: auto;
+}
+.schedule p, .schedule_radio {
+  margin-bottom: 20px;
+}
+.schedule p {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 50px;
+}
+.schedule_radio input[type=radio] {
+  display: none;
+}
+.schedule_radio label {
+  position: relative;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  padding-left: 30px;
+}
+.schedule_radio input[type=radio] + label::before {
+  position: absolute;
+  content: '';
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #FFF;
+  border: 3px solid #44B5AE;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+}
+.schedule_radio input[type=radio] + label::after {
+  position: absolute;
+  content: '';
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #44B5AE;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  opacity: 0;
+  transition: .3s;
+}
+.schedule_radio input[type=radio]:checked + label::after {
+  opacity: 1;
+}
+
+/* 画像アイコン */
+.img_icon {
+  text-align: center;
+  margin-top: 30px;
+}
+.img_icon img {
+  width: 100px;
+  height: auto;
+}
+
+/* メッセージ大 */
+.big_msg {
+  text-align: center;
+  font-size: 2.6rem;
+  margin-bottom: 50px;
 }

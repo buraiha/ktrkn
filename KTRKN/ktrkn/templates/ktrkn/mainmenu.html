@@ -1,32 +1,79 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang='ja'>
+<html lang="ja">
 <head>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <link rel="stylesheet" href="{% static '/css/bootstrap.min.css' %}">
-  <script src="{% static '/js/jquery-3.6.0.min.js' %}"></script>
-  <script src="{% static '/js/bootstrap.bundle.min.js' %}"></script>
-  <link rel="stylesheet" href="{% static '/css/styles.css' %}">
-  <title>おともだちきてるかな? メインメニュー</title>
-</head>
-<body>
-  <div class="container-fluid">
-    <h2 class="">おともだちきてるかな？<br>メインメニュー</h4>
-    <hr>
-    <h4>ご利用者: {{ authresult.terminal_user_name }} 様</h4>
-    <hr>
-    <h5><a href="{% url 'ktrkn:show' %}">おともだちきてるかな？　確認画面</a></h5>
-    <hr>
-    <h5><a href="{% url 'ktrkn:registSchedule' 1 %}">いこうかな？　登録画面</a></h5>
-    <hr>
-  </div>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <title>おともだちきてるかな？│メインメニュー</title>
+  <link rel="icon" type="image/x-icon" href="{% static '/img/red_bear.ico' %}">
 
+  <link rel="stylesheet" href="{% static '/css/styles.css' %}">
+  <!-- Googleフォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP&display=swap" rel="stylesheet">
+  <!-- /Googleフォント -->
+</head>
+
+<body>
+<div id="container">
+  <!--ヘッダー-->
+  <header>
+    <div id="header_logo">
+      <a href="{% url 'ktrkn:mainmenu' %}"><img src="{% static '/img/logo.png' %}" alt="おともだちきてるかな？"></a>
+    </div>
+  </header>
+  <!--/ヘッダー-->
+  
+  <!--ページヘッダー-->
+  <div id="page_header">
+    <h1>メインメニュー</h1>
+  </div>
+  <!--/ページヘッダー-->
+  
+  <!--メイン-->
+  <div id="main">
+
+    <div class="user_name mbottom">
+      <p>ご利用者： {{ authresult.terminal_user_name }} 様</p>
+    </div>
+    
+    <a href="{% url 'ktrkn:show' %}" class="aline_none a_btn">
+    <div class="btn_round btn_red">
+      <div class="btn_img">
+        <img src="{% static '/img/white_bear.png'%}" alt="くま">
+      </div>
+      <div class="btn_text">
+        <p class="btn_subtext">おともだちきてるかな？</p>
+        <p class="btn_maintext">確認画面</p>
+      </div>
+    </div>
+    </a>
+    
+    <a href="{% url 'ktrkn:registSchedule' 1 %}" class="aline_none a_btn">
+    <div class="btn_round btn_green">
+      <div class="btn_img">
+        <img src="{% static '/img/white_calendar.png'%}" alt="カレンダー">
+      </div>
+      <div class="btn_text">
+        <p class="btn_subtext">いこうかな？</p>
+        <p class="btn_maintext">登録画面</p>
+      </div>
+    </div>
+    </a>
+    
+  </div>
+  <!--/メイン-->
+  
+  <!--フッター-->
+  <footer>
+    <div id="footer_img">
+      <img src="{% static '/img/footer_squirrel.png'%}">
+    </div>
+    <div id="footer_copy">
+    </div>
+  </footer>
+  <!--/フッター-->
+</div>
 </body>
-<script>
-  function btnReservation(itm){
-    // itm.valueで区画予約枠idを取れるので、それだけで予約が可能。
-    alert("押された");
-  }
-</script>
 </html>

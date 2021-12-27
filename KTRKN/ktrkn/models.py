@@ -17,5 +17,6 @@ class Schedule(models.Model):
 class Checkin(models.Model):
     checkin_date = models.DateTimeField(verbose_name = "チェックイン日", null = True)
     terminal_id = models.CharField(verbose_name = "端末ID", unique = False, max_length = 36)
+    facility = models.ForeignKey(Facility, verbose_name="施設", on_delete=models.PROTECT, null = False, default = 1)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

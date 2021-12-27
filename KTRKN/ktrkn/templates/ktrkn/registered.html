@@ -1,23 +1,69 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang='ja'>
+<html lang="ja">
 <head>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <link rel="stylesheet" href="{% static '/css/bootstrap.min.css' %}">
-  <script src="{% static '/js/jquery-3.6.0.min.js' %}"></script>
-  <script src="{% static '/js/bootstrap.bundle.min.js' %}"></script>
-  <link rel="stylesheet" href="{% static '/css/styles.css' %}">
-  <title>おともだちきてるかな　予定登録</title>
-</head>
-<body>
-  <div class="container-fluid">
-    <h2 class="">おともだちきてるかな　予定登録完了</h2>
-    <hr>
-    「いこうかな」登録が完了しました。<br>
-    <br>
-    <a href="{% url 'ktrkn:show' %}">「きてるかな」確認画面に行く</a><br>
-  </div>
-</body>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <title>おともだちきてるかな？│予定登録完了</title>
+  <link rel="icon" type="image/x-icon" href="{% static '/img/red_bear.ico' %}">
 
+  <link rel="stylesheet" href="{% static '/css/styles.css' %}">
+  <!-- Googleフォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP&display=swap" rel="stylesheet">
+  <!-- /Googleフォント -->
+</head>
+
+<body>
+<div id="container">
+  <!--ヘッダー-->
+  <header>
+    <div id="header_logo">
+      <a href="{% url 'ktrkn:mainmenu' %}"><img src="{% static '/img/logo.png'%}" alt="おともだちきてるかな？"></a>
+    </div>
+  </header>
+  <!--/ヘッダー-->
+  
+  <!--ページヘッダー-->
+  <div id="page_header">
+    <h1>予定登録完了</h1>
+  </div>
+  <!--/ページヘッダー-->
+  
+  <!--メイン-->
+  <div id="main">
+
+    <div class="img_icon mbottom">
+      <img src="{% static '/img/pencil.png'%}" alt="鉛筆">
+    </div>
+    
+    <p class="big_msg"><strong>「いこうかな」登録が<br>完了しました</strong></p>
+    
+    <a href="{% url 'ktrkn:show' %}" class="aline_none a_btn">
+    <div class="btn_round btn_red">
+      <div class="btn_img">
+        <img src="{% static '/img/white_bear.png'%}" alt="くま">
+      </div>
+      <div class="btn_text">
+        <p class="btn_subtext">おともだちきてるかな？</p>
+        <p class="btn_maintext">確認画面</p>
+      </div>
+    </div>
+    </a>
+    
+  </div>
+  <!--/メイン-->
+  
+  <!--フッター-->
+  <footer>
+    <div id="footer_img">
+      <img src="{% static '/img/footer_rabbit.png'%}">
+    </div>
+    <div id="footer_copy">
+    </div>
+  </footer>
+  <!--/フッター-->
+</div>
+</body>
 </html>
