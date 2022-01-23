@@ -6,7 +6,7 @@ from .models import Terminal
 from django.views.generic import ListView, DetailView, CreateView, UpdateView
 from django.urls import reverse
 from django.shortcuts import redirect
-
+from ktrkn.models import Schedule, Checkin
 
 # Create your views here.
 #端末Cookie登録
@@ -91,5 +91,52 @@ def adminMenu(requests, auth_id):
 
     params = {
         'auth_terminal': authresult[1],
+        'auth_id': auth_id,
     }
     return render(requests, 'ktrknadmin/adminmenu.html', params)
+
+#利用履歴
+def showHistory(requests, auth_id):
+    #管理者認証 始まり
+    authresult = authUser(auth_id)
+    if authresult[0] == 0:
+        return HttpResponse("あなたは登録ユーザではありません") # 未登録ユーザは弾く
+    elif authresult[0] == 1:
+        return HttpResponse("あなたは登録ユーザではありません") # 管理者以外も弾く
+    #管理者認証 終わり
+
+    # DBの中身はUTCで入っているため、そのまま出すと世界標準時になってしまう。
+    #行くかも履歴取得 
+    sc_sql = """
+select 
+A.id,A.scheduled_date, 
+B.terminal_user_name, 
+A.updated_at
+from ktrkn_schedule as A,
+ktrknadmin_terminal as B
+WHERE A.terminal_id = B.terminal_id
+ORDER BY 1
+"""
+    sc = Schedule.objects.raw(sc_sql)
+    
+    #チェックイン履歴取得
+    ci_sql = """
+select 
+A.id,
+A.checkin_date,
+B.terminal_user_name, 
+A.updated_at
+from ktrkn_checkin as A,
+ktrknadmin_terminal as B
+WHERE A.terminal_id = B.terminal_id
+ORDER BY 1
+"""
+    ci = Checkin.objects.raw(ci_sql)
+
+    params = {
+        'auth_terminal': authresult[1],
+        'schedules': sc,
+        'checkins': ci,
+    }
+
+    return render(requests, 'ktrknadmin/history.html', params)

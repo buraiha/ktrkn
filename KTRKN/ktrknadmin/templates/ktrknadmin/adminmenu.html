@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="{% static '/css/bootstrap.min.css' %}">
   <script src="{% static '/js/jquery-3.6.0.min.js' %}"></script>
   <script src="{% static '/js/bootstrap.bundle.min.js' %}"></script>
-  <link rel="stylesheet" href="{% static '/css/styles.css' %}">
+  <link rel="stylesheet" href="{% static '/css/styles_admin.css' %}">
   <title>おともだちきてるかな? 管理者用メニュー</title>
 </head>
 <body>
@@ -19,6 +19,11 @@
       <tr>
         <td>
           <h5><a href="{% url 'ktrknadmin:userlist' auth_terminal.terminal_id %}">ユーザリスト</a></h5>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <h5><a href="{% url 'ktrknadmin:history' auth_terminal.terminal_id %}">利用履歴</a></h5>
         </td>
       </tr>
     </table>

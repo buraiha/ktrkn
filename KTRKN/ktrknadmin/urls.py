@@ -18,4 +18,7 @@ urlpatterns = [
     # 端末登録
     path("registterminal/<str:terminal_id>", views.registTerminal, name='registterminal'), 
 
+    # 利用履歴
+    path("history/<str:auth_id>", views.showHistory, name='history'), 
+
 ]

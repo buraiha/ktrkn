@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang='ja'>
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>おともだちきてるかな? 管理者用 ユーザリスト</title>
+  <link rel="stylesheet" href="https://cdn.datatables.net/t/bs-3.3.6/jqc-1.12.0,dt-1.10.11/datatables.min.css"/> 
+  <script src="https://cdn.datatables.net/t/bs-3.3.6/jqc-1.12.0,dt-1.10.11/datatables.min.js"></script>
+  <script>
+      jQuery(function($){
+        // デフォルトの設定を変更
+        $.extend( $.fn.dataTable.defaults, { 
+            language: {
+            url: "http://cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Japanese.json"
+            } 
+        }); 
+        $("#historylist").DataTable({
+            order: [ [ 0, "desc" ] ]
+        });
+        $("#checkinlist").DataTable({
+            order: [ [ 0, "desc" ] ]
+        });
+    });
+  </script>
+</head>
+<body>
+  <div class="container-fluid">
+    <h2 class="">おともだちきてるかな？<br>管理者用ユーザリスト</h4>
+    <hr>
+    <a href="{% url 'ktrknadmin:adminmenu' auth_terminal.terminal_id %}">管理者メニューに戻る</a>
+    <hr>
+    <h4>管理者: {{ auth_terminal.terminal_user_name }} 様</h4>
+    <hr>
+    <h3>行こうかな? 入力履歴</h3>
+    <span class="information">※デフォルトは行こうかな日の降順表示です。</span><br><br>
+    <table id="historylist" border=2>
+        <thead align="center" bgcolor="lightblue">
+            <th height=40>行こうかな日</th>
+            <th>ユーザ名</th>
+            <th>登録日</th>
+        </thead>
+        <tbody>
+            {% for itm in schedules %}
+            <tr>
+                <td align="center">
+                    {{itm.scheduled_date|date:"y/n/j"}}
+                </td>
+                <td>
+                    {{itm.terminal_user_name}}
+                </td>
+                <td align="center">
+                    {{itm.updated_at|date:"y/n/j H:i"}}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <hr>
+    <h3>チェックイン履歴</h3>
+    <span class="information">※デフォルトはチェックイン日の降順表示です。</span><br><br>
+    <table id="checkinlist" border=2>
+        <thead align="center" bgcolor="lightblue">
+            <th align="center" height=40>チェックイン日</th>
+            <th align="center">ユーザ名</th>
+            <th align="center">登録日</th>
+        </thead>
+        <tbody>
+            {% for itm in checkins %}
+            <tr>
+                <td align="center">
+                    {{itm.checkin_date|date:"y/n/j"}}
+                </td>
+                <td>
+                    {{itm.terminal_user_name}}
+                </td>
+                <td align="center">
+                    {{itm.updated_at|date:"y/n/j H:i"}}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+  </div>
+
+</body>
+</script>
+</html>
