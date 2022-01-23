@@ -11,15 +11,21 @@
       jQuery(function($){
         // デフォルトの設定を変更
         $.extend( $.fn.dataTable.defaults, { 
-            language: {
-            url: "http://cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Japanese.json"
-            } 
         }); 
+
         $("#historylist").DataTable({
-            order: [ [ 0, "desc" ] ]
+            order: [ [ 0, "desc" ] ],
+            language: {
+                url: "http://cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Japanese.json"
+                } 
+    
         });
         $("#checkinlist").DataTable({
-            order: [ [ 0, "desc" ] ]
+            order: [ [ 0, "desc" ] ],
+            language: {
+                url: "http://cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Japanese.json"
+                } 
+    
         });
     });
   </script>
